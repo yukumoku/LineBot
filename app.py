@@ -45,15 +45,14 @@ def index():
 @app.route("/callback", methods=["POST"])
 def callback():
     data = request.json
+    print(data)
+
+    if not data or "events" not in data:
+        return jsonify({"status": "ok"})
 
     for event in data["events"]:
-        reply_token = event["replyToken"]
-        text = event["message"]["text"]
+        print(event)
 
-        print(f"返信トークン: {reply_token}")
-        print(f"受信: {text}")
-
-    reply_to_line(reply_token, "こんにちは！")
     return jsonify({"status": "ok"})
 
 if __name__ == '__main__':
